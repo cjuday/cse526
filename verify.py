@@ -1,12 +1,9 @@
-"""Verify distances, rejection cases, and branch distances against independent references."""
 import random
 import unittest
 import tempfile
 from pathlib import Path
-
 from Bio.Phylo.TreeConstruction import DistanceMatrix, DistanceTreeConstructor
 from pipeline import build_tree, distances, read_alignment
-
 
 class Verification(unittest.TestCase):
     def test_invalid_alignments(self):
@@ -55,17 +52,18 @@ class Verification(unittest.TestCase):
                     for j in range(i):
                         matrix[i][j] = matrix[j][i] = rng.uniform(0.01, 1)
                 reference_matrix = DistanceMatrix(names, [row[:i + 1] for i, row in enumerate(matrix)])
-                for method in ('nj',):
-                    with self.subTest(n=n, repeat=repeat, method=method):
-                        actual = build_tree(names, matrix, method)
-                        expected = getattr(DistanceTreeConstructor(), method)(reference_matrix)
-                        for i in range(n):
-                            for j in range(i):
-                                self.assertAlmostEqual(actual.distance(names[i], names[j]),
-                                                       expected.distance(names[i], names[j]), places=10)
+                with self.subTest(n=n, repeat=repeat, method='nj'):
+                    actual = build_tree(names, matrix, 'nj')
+                    expected = DistanceTreeConstructor().nj(reference_matrix)
+                    for i in range(n):
+                        for j in range(i):
+                            self.assertAlmostEqual(
+                                actual.distance(names[i], names[j]),
+                                expected.distance(names[i], names[j]),
+                                places=10,
+                            )
 
-                # Independent UPGMA oracle recomputes every cluster distance from
-                # original leaf pairs instead of using the update recurrence.
+                # Independent UPGMA oracle recomputes every cluster distance from original leaf pairs instead of using the update recurrence.
                 groups = [{i} for i in range(n)]
                 expected_pairs = {}
                 while len(groups) > 1:

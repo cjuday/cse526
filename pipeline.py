@@ -1,4 +1,4 @@
-"""Aligned DNA -> p-distances -> independently implemented UPGMA and NJ."""
+"""Build UPGMA and neighbor-joining trees from an aligned DNA FASTA file."""
 import argparse
 import csv
 import hashlib
@@ -39,47 +39,88 @@ def distances(sequences):
     return matrix, counts
 
 
-def build_tree(names, matrix, method):
-    """Deterministic first-pair tie breaking; preserve negative NJ branch lengths."""
-    active = list(range(len(names)))
-    nodes = {i: Clade(name=name) for i, name in enumerate(names)}
-    sizes = dict.fromkeys(active, 1)
-    heights = dict.fromkeys(active, 0.0)
-    distance = {(i, j): matrix[i][j] for i in active for j in active}
+def build_upgma(names, matrix):
+    """Merge the closest clusters using their sequence counts as weights."""
+    clusters = list(range(len(names)))
+    nodes = {index: Clade(name=name) for index, name in enumerate(names)}
+    sizes = dict.fromkeys(clusters, 1)
+    heights = dict.fromkeys(clusters, 0.0)
+    distance = {(i, j): matrix[i][j] for i in clusters for j in clusters}
     next_id = len(names)
-    while len(active) > (1 if method == 'upgma' else 2):
-        n = len(active)
-        totals = {i: sum(distance[i, j] for j in active) for i in active}
-        pairs = [(i, j) for index, i in enumerate(active) for j in active[index + 1:]]
-        if method == 'upgma':
-            i, j = min(pairs, key=lambda pair: distance[pair])
-            height = distance[i, j] / 2
-            left, right = height - heights[i], height - heights[j]
-        else:
-            i, j = min(pairs, key=lambda pair:
-                       (n - 2) * distance[pair] - totals[pair[0]] - totals[pair[1]])
-            left = distance[i, j] / 2 + (totals[i] - totals[j]) / (2 * (n - 2))
-            right = distance[i, j] - left
-            height = 0.0
-        nodes[i].branch_length, nodes[j].branch_length = left, right
-        nodes[next_id] = Clade(clades=[nodes[i], nodes[j]])
-        remaining = [k for k in active if k not in (i, j)]
-        for k in remaining:
-            if method == 'upgma':
-                value = (sizes[i] * distance[i, k] + sizes[j] * distance[j, k]) / (sizes[i] + sizes[j])
-            else:
-                value = (distance[i, k] + distance[j, k] - distance[i, j]) / 2
-            distance[next_id, k] = distance[k, next_id] = value
-        distance[next_id, next_id] = 0.0
-        sizes[next_id] = sizes[i] + sizes[j]
+
+    while len(clusters) > 1:
+        pairs = [(a, b) for position, a in enumerate(clusters)
+                 for b in clusters[position + 1:]]
+        first, second = min(pairs, key=lambda pair: distance[pair])
+        height = distance[first, second] / 2
+
+        nodes[first].branch_length = height - heights[first]
+        nodes[second].branch_length = height - heights[second]
+        nodes[next_id] = Clade(clades=[nodes[first], nodes[second]])
+        remaining = [cluster for cluster in clusters if cluster not in (first, second)]
+        merged_size = sizes[first] + sizes[second]
+
+        for cluster in remaining:
+            weighted_sum = (sizes[first] * distance[first, cluster]
+                            + sizes[second] * distance[second, cluster])
+            new_distance = weighted_sum / merged_size
+            distance[next_id, cluster] = distance[cluster, next_id] = new_distance
+
+        sizes[next_id] = merged_size
         heights[next_id] = height
-        active = remaining + [next_id]
+        clusters = remaining + [next_id]
         next_id += 1
+
+    return Tree(root=nodes[clusters[0]], rooted=True)
+
+
+def build_neighbor_joining(names, matrix):
+    """Choose neighbors with the Q criterion and calculate their branch lengths."""
+    clusters = list(range(len(names)))
+    nodes = {index: Clade(name=name) for index, name in enumerate(names)}
+    distance = {(i, j): matrix[i][j] for i in clusters for j in clusters}
+    next_id = len(names)
+
+    while len(clusters) > 2:
+        count = len(clusters)
+        totals = {a: sum(distance[a, b] for b in clusters) for a in clusters}
+        pairs = [(a, b) for position, a in enumerate(clusters)
+                 for b in clusters[position + 1:]]
+
+        def q_score(pair):
+            first, second = pair
+            return (count - 2) * distance[pair] - totals[first] - totals[second]
+
+        first, second = min(pairs, key=q_score)
+        pair_distance = distance[first, second]
+        correction = (totals[first] - totals[second]) / (2 * (count - 2))
+        first_length = pair_distance / 2 + correction
+        # Negative NJ lengths are preserved in the exported tree.
+        nodes[first].branch_length = first_length
+        nodes[second].branch_length = pair_distance - first_length
+        nodes[next_id] = Clade(clades=[nodes[first], nodes[second]])
+
+        remaining = [cluster for cluster in clusters if cluster not in (first, second)]
+        for cluster in remaining:
+            new_distance = (distance[first, cluster] + distance[second, cluster]
+                            - pair_distance) / 2
+            distance[next_id, cluster] = distance[cluster, next_id] = new_distance
+        distance[next_id, next_id] = 0.0
+        clusters = remaining + [next_id]
+        next_id += 1
+
+    first, second = clusters
+    nodes[first].branch_length = distance[first, second] / 2
+    nodes[second].branch_length = distance[first, second] / 2
+    return Tree(root=Clade(clades=[nodes[first], nodes[second]]), rooted=False)
+
+
+def build_tree(names, matrix, method):
     if method == 'upgma':
-        return Tree(root=nodes[active[0]], rooted=True)
-    i, j = active
-    nodes[i].branch_length = nodes[j].branch_length = distance[i, j] / 2
-    return Tree(root=Clade(clades=[nodes[i], nodes[j]]), rooted=False)
+        return build_upgma(names, matrix)
+    if method == 'nj':
+        return build_neighbor_joining(names, matrix)
+    raise ValueError(f'Unknown tree method: {method}')
 
 
 def write_matrix(path, names, matrix):
@@ -110,7 +151,8 @@ def main():
         Phylo.write(tree, args.output / f'{method}.nwk', 'newick')
         fig, ax = plt.subplots(figsize=(10, max(4, len(names) * 0.35)))
         Phylo.draw(tree, axes=ax, do_show=False)
-        ax.set_title(f'{method.upper()} | p-distance | ' + ('rooted' if tree.rooted else 'unrooted, displayed with arbitrary root'))
+        root_label = 'rooted' if tree.rooted else 'unrooted, displayed with arbitrary root'
+        ax.set_title(f'{method.upper()} | p-distance | {root_label}')
         ax.set_xlabel('Sequence distance (substitutions per compared site)')
         fig.tight_layout()
         fig.savefig(args.output / f'{method}.png', dpi=160)
