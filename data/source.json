@@ -1,0 +1,9 @@
+{
+  "file": "toy.fasta",
+  "source": "Synthetic sequences authored for algorithm verification",
+  "biological_dataset": false,
+  "release": "1",
+  "license": "CC0-1.0",
+  "alignment_processing": "Manually constructed equal-length DNA strings, no outgroup",
+  "labels": "Arbitrary identifiers A through E; no biological ground-truth labels"
+}

@@ -1,0 +1,12 @@
+{
+  "input": "C:\\Users\\UseR\\Documents\\ChatGPT\\CSE526 Bioinformatics Algorithms\\phyloexplain\\data\\toy.fasta",
+  "sha256": "65dc4ca00c4d945c13dcda24576e385e92da2657288162cc4657df1d1b8beda8",
+  "sequence_count": 5,
+  "alignment_columns": 20,
+  "distance": "uncorrected p-distance; pairwise deletion of gaps and ambiguous bases",
+  "biopython": "1.88",
+  "matplotlib": "3.11.2",
+  "bootstrap": "pending",
+  "outgroup": null,
+  "note": "NJ is unrooted. Negative NJ branches are retained. No stochastic steps."
+}
