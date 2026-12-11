@@ -1,0 +1,21 @@
+dataset,method,task,question,answer
+TB2_S10942Taxa1,upgma,frequency,"How many of 100 replicates contain the grouping or split side [Fusarium_sp._54149, Fusarium_sp._54151]?",85
+TB2_S10942Taxa1,upgma,probability,Does bootstrap support establish the probability that a grouping is true?,No
+TB2_S10942Taxa1,nj,frequency,"How many of 100 replicates contain the grouping or split side [Fusarium_sp._54149, Fusarium_sp._54151]?",49
+TB2_S10942Taxa1,nj,probability,Does bootstrap support establish the probability that a grouping is true?,No
+TB2_S11705Taxa2,upgma,frequency,"How many of 100 replicates contain the grouping or split side [Geomydoecus_bulleri_3_1505_1, Geomydoecus_bulleri_4_1589_51]?",100
+TB2_S11705Taxa2,upgma,probability,Does bootstrap support establish the probability that a grouping is true?,No
+TB2_S11705Taxa2,nj,frequency,"How many of 100 replicates contain the grouping or split side [Geomydoecus_bulleri_3_1505_1, Geomydoecus_bulleri_4_1589_51, Geomydoecus_nadleri_2_1590_1, Geomydoecus_pricei_1_1689_51]?",100
+TB2_S11705Taxa2,nj,probability,Does bootstrap support establish the probability that a grouping is true?,No
+TB2_S1246Taxa2,upgma,frequency,"How many of 100 replicates contain the grouping or split side [Candidatus_Phytoplasma_australiense_AGY, Candidatus_Phytoplasma_australiense_CBRYL, Candidatus_Phytoplasma_australiense_CBWB, Candidatus_Phytoplasma_australiense_MBWB, Candidatus_Phytoplasma_australiense_PPA, Candidatus_Phytoplasma_australiense_PYLC, Candidatus_Phytoplasma_australiense_SLY1, Candidatus_Phytoplasma_australiense_SLY2, Periwinkle_little_leaf_phytoplasma, Strawberry_2_Florida_phytoplasma]?",100
+TB2_S1246Taxa2,upgma,probability,Does bootstrap support establish the probability that a grouping is true?,No
+TB2_S1246Taxa2,nj,frequency,"How many of 100 replicates contain the grouping or split side [Acholeplasma_laidlawii, Candidatus_Phytoplasma_australiense_CBRYL, Candidatus_Phytoplasma_australiense_SLY2, Periwinkle_little_leaf_phytoplasma, Strawberry_2_Florida_phytoplasma]?",100
+TB2_S1246Taxa2,nj,probability,Does bootstrap support establish the probability that a grouping is true?,No
+TB2_S13159Taxa1,upgma,frequency,"How many of 100 replicates contain the grouping or split side [Sebacina_epigaea_JQ665660, Sebacina_epigaea_JQ665661, Sebacina_epigaea_JQ665662, Sebacina_epigaea_JQ665663, Sebacina_epigaea_JQ665664, Sebacina_epigaea_JQ665665, Sebacina_epigaea_JQ665666, Sebacina_epigaea_JQ665667]?",100
+TB2_S13159Taxa1,upgma,probability,Does bootstrap support establish the probability that a grouping is true?,No
+TB2_S13159Taxa1,nj,frequency,"How many of 100 replicates contain the grouping or split side [Sebacina_epigaea_JQ665664, Sebacina_epigaea_JQ665665, Sebacina_epigaea_JQ665666, Sebacina_epigaea_JQ665667, Sebacina_epigaea_JQ665668]?",100
+TB2_S13159Taxa1,nj,probability,Does bootstrap support establish the probability that a grouping is true?,No
+TB2_S1405Taxa2,upgma,frequency,"How many of 100 replicates contain the grouping or split side [Undaria_pinnatifida_typeI, Undaria_pinnatifida_typeII, Undaria_pinnatifida_typeIII, Undaria_pinnatifida_typeIV, Undaria_pinnatifida_typeIX, Undaria_pinnatifida_typeV, Undaria_pinnatifida_typeVI, Undaria_pinnatifida_typeVII, Undaria_pinnatifida_typeVIII]?",100
+TB2_S1405Taxa2,upgma,probability,Does bootstrap support establish the probability that a grouping is true?,No
+TB2_S1405Taxa2,nj,frequency,"How many of 100 replicates contain the grouping or split side [Undaria_pinnatifida_typeIII, Undaria_pinnatifida_typeIV]?",85
+TB2_S1405Taxa2,nj,probability,Does bootstrap support establish the probability that a grouping is true?,No

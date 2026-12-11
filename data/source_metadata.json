@@ -1,0 +1,300 @@
+{
+  "status": "OK",
+  "data": {
+    "id": 445817,
+    "datasetId": 11564363,
+    "datasetPersistentId": "doi:10.7910/DVN/RKZWLQ",
+    "datasetType": "dataset",
+    "storageIdentifier": "s3://10.7910/DVN/RKZWLQ",
+    "versionNumber": 1,
+    "internalVersionNumber": 5,
+    "versionMinorNumber": 0,
+    "versionState": "RELEASED",
+    "latestVersionPublishingState": "RELEASED",
+    "lastUpdateTime": "2025-05-25T01:17:00Z",
+    "releaseTime": "2025-05-25T01:17:00Z",
+    "createTime": "2025-05-25T01:15:47Z",
+    "publicationDate": "2025-05-24",
+    "citationDate": "2025-05-24",
+    "effectiveDatasetFileCountLimit": 1000,
+    "datasetFileUploadsAvailable": 992,
+    "license": {
+      "name": "CC0 1.0",
+      "uri": "http://creativecommons.org/publicdomain/zero/1.0",
+      "iconUri": "https://licensebuttons.net/p/zero/1.0/88x31.png",
+      "rightsIdentifier": "CC0-1.0",
+      "rightsIdentifierScheme": "SPDX",
+      "schemeUri": "https://spdx.org/licenses/",
+      "languageCode": "en"
+    },
+    "fileAccessRequest": true,
+    "metadataBlocks": {
+      "citation": {
+        "displayName": "Citation Metadata",
+        "name": "citation",
+        "fields": [
+          {
+            "typeName": "title",
+            "multiple": false,
+            "typeClass": "primitive",
+            "value": "Phyla Model and Tree Reasoning Benchmark"
+          },
+          {
+            "typeName": "author",
+            "multiple": true,
+            "typeClass": "compound",
+            "value": [
+              {
+                "authorName": {
+                  "typeName": "authorName",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "Ektefaie, Yasha"
+                },
+                "authorAffiliation": {
+                  "typeName": "authorAffiliation",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "Harvard University"
+                }
+              }
+            ]
+          },
+          {
+            "typeName": "datasetContact",
+            "multiple": true,
+            "typeClass": "compound",
+            "value": [
+              {
+                "datasetContactName": {
+                  "typeName": "datasetContactName",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "Ektefaie, Yasha"
+                },
+                "datasetContactAffiliation": {
+                  "typeName": "datasetContactAffiliation",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "Harvard University"
+                },
+                "datasetContactEmail": {
+                  "typeName": "datasetContactEmail",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "yasha_ektefaie@hms.harvard.edu"
+                }
+              }
+            ]
+          },
+          {
+            "typeName": "dsDescription",
+            "multiple": true,
+            "typeClass": "compound",
+            "value": [
+              {
+                "dsDescriptionValue": {
+                  "typeName": "dsDescriptionValue",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "Phyla model and ablation checkpoints along with data for tree reasoning benchmark"
+                }
+              }
+            ]
+          },
+          {
+            "typeName": "subject",
+            "multiple": true,
+            "typeClass": "controlledVocabulary",
+            "value": [
+              "Computer and Information Science",
+              "Medicine, Health and Life Sciences"
+            ]
+          },
+          {
+            "typeName": "depositor",
+            "multiple": false,
+            "typeClass": "primitive",
+            "value": "Ektefaie, Yasha"
+          },
+          {
+            "typeName": "dateOfDeposit",
+            "multiple": false,
+            "typeClass": "primitive",
+            "value": "2025-05-24"
+          }
+        ]
+      }
+    },
+    "files": [
+      {
+        "description": "GTDB taxonomic clustering dataset",
+        "label": "GTDB_taxonomic_clustering.tar.gz",
+        "restricted": false,
+        "version": 1,
+        "datasetVersionId": 445817,
+        "dataFile": {
+          "id": 11564368,
+          "persistentId": "",
+          "filename": "GTDB_taxonomic_clustering.tar.gz",
+          "contentType": "application/x-gzip",
+          "friendlyType": "Gzip Archive",
+          "filesize": 260383585,
+          "description": "GTDB taxonomic clustering dataset",
+          "storageIdentifier": "s3://dvn-cloud:19704d22484-c4adf0471421",
+          "rootDataFileId": -1,
+          "md5": "bff6169c59b0277ab2f0c1fdf0186b58",
+          "checksum": {
+            "type": "MD5",
+            "value": "bff6169c59b0277ab2f0c1fdf0186b58"
+          },
+          "tabularData": false,
+          "creationDate": "2025-05-24",
+          "publicationDate": "2025-05-24",
+          "lastUpdateTime": "2025-05-25T01:17:00Z",
+          "fileAccessRequest": true
+        }
+      },
+      {
+        "description": "Phyla weights",
+        "label": "phyla.ckpt",
+        "restricted": false,
+        "version": 1,
+        "datasetVersionId": 445817,
+        "dataFile": {
+          "id": 11564369,
+          "persistentId": "",
+          "filename": "phyla.ckpt",
+          "contentType": "application/octet-stream",
+          "friendlyType": "Unknown",
+          "filesize": 164636397,
+          "description": "Phyla weights",
+          "storageIdentifier": "s3://dvn-cloud:19704d292d3-224c06d49599",
+          "rootDataFileId": -1,
+          "md5": "6607eb77b067cdc56e214d15a8850405",
+          "checksum": {
+            "type": "MD5",
+            "value": "6607eb77b067cdc56e214d15a8850405"
+          },
+          "tabularData": false,
+          "creationDate": "2025-05-24",
+          "publicationDate": "2025-05-24",
+          "lastUpdateTime": "2025-05-25T01:17:00Z",
+          "fileAccessRequest": true
+        }
+      },
+      {
+        "description": "Phyla trained with MLM weight",
+        "label": "phyla_mlm.ckpt",
+        "restricted": false,
+        "version": 1,
+        "datasetVersionId": 445817,
+        "dataFile": {
+          "id": 11564366,
+          "persistentId": "",
+          "filename": "phyla_mlm.ckpt",
+          "contentType": "application/octet-stream",
+          "friendlyType": "Unknown",
+          "filesize": 162577654,
+          "description": "Phyla trained with MLM weight",
+          "storageIdentifier": "s3://dvn-cloud:19704d27179-1652d67b9db6",
+          "rootDataFileId": -1,
+          "md5": "c88ead2e3e594b9181e2b53b94280e4c",
+          "checksum": {
+            "type": "MD5",
+            "value": "c88ead2e3e594b9181e2b53b94280e4c"
+          },
+          "tabularData": false,
+          "creationDate": "2025-05-24",
+          "publicationDate": "2025-05-24",
+          "lastUpdateTime": "2025-05-25T01:17:00Z",
+          "fileAccessRequest": true
+        }
+      },
+      {
+        "description": "Phyla trained with no sparsified attention weight",
+        "label": "phyla_no_attention.ckpt",
+        "restricted": false,
+        "version": 1,
+        "datasetVersionId": 445817,
+        "dataFile": {
+          "id": 11564364,
+          "persistentId": "",
+          "filename": "phyla_no_attention.ckpt",
+          "contentType": "application/octet-stream",
+          "friendlyType": "Unknown",
+          "filesize": 158310928,
+          "description": "Phyla trained with no sparsified attention weight",
+          "storageIdentifier": "s3://dvn-cloud:19704d243d3-1fa9c6b978b4",
+          "rootDataFileId": -1,
+          "md5": "a820d7c6dcf1380ca30ea420abb2397e",
+          "checksum": {
+            "type": "MD5",
+            "value": "a820d7c6dcf1380ca30ea420abb2397e"
+          },
+          "tabularData": false,
+          "creationDate": "2025-05-24",
+          "publicationDate": "2025-05-24",
+          "lastUpdateTime": "2025-05-25T01:17:00Z",
+          "fileAccessRequest": true
+        }
+      },
+      {
+        "description": "Treebase tree reconstruction benchmark",
+        "label": "treebase_benchmark.zip",
+        "restricted": false,
+        "version": 1,
+        "datasetVersionId": 445817,
+        "dataFile": {
+          "id": 11564367,
+          "persistentId": "",
+          "filename": "treebase_benchmark.zip",
+          "contentType": "application/zip",
+          "friendlyType": "ZIP Archive",
+          "filesize": 8608038,
+          "description": "Treebase tree reconstruction benchmark",
+          "storageIdentifier": "s3://dvn-cloud:19704d2c3c7-58757b650412",
+          "rootDataFileId": -1,
+          "md5": "f633e625cd6a43f8d0d2a6ffab420fc8",
+          "checksum": {
+            "type": "MD5",
+            "value": "f633e625cd6a43f8d0d2a6ffab420fc8"
+          },
+          "tabularData": false,
+          "creationDate": "2025-05-24",
+          "publicationDate": "2025-05-24",
+          "lastUpdateTime": "2025-05-25T01:17:00Z",
+          "fileAccessRequest": true
+        }
+      },
+      {
+        "description": "TreeFam tree reconstruction benchamrk",
+        "label": "treefam_alignments_and_trees_new.pkl",
+        "restricted": false,
+        "version": 1,
+        "datasetVersionId": 445817,
+        "dataFile": {
+          "id": 11564365,
+          "persistentId": "",
+          "filename": "treefam_alignments_and_trees_new.pkl",
+          "contentType": "application/octet-stream",
+          "friendlyType": "Unknown",
+          "filesize": 326837977,
+          "description": "TreeFam tree reconstruction benchamrk",
+          "storageIdentifier": "s3://dvn-cloud:19704d2b448-0508e399f3ce",
+          "rootDataFileId": -1,
+          "md5": "b8dee2f667550b9610c46832b3cac729",
+          "checksum": {
+            "type": "MD5",
+            "value": "b8dee2f667550b9610c46832b3cac729"
+          },
+          "tabularData": false,
+          "creationDate": "2025-05-24",
+          "publicationDate": "2025-05-24",
+          "lastUpdateTime": "2025-05-25T01:17:00Z",
+          "fileAccessRequest": true
+        }
+      }
+    ]
+  }
+}

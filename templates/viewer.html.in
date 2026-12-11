@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhyloExplain</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172b43;font:16px/1.6 'Segoe UI',sans-serif}main{max-width:1450px;margin:auto;padding:32px}h1{margin:0;font-size:32px}h2{font-size:20px;margin:0 0 12px}h3{font-size:17px}header p{margin:4px 0 24px;color:#52657a}.controls{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:20px}label{display:block;font-weight:600}select,button{font:inherit;border:1px solid #a4b3c5;border-radius:6px;padding:8px 12px;background:white;color:#172b43}select{min-width:170px}.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.panel,aside,details{background:white;border:1px solid #d4dce7;border-radius:10px;padding:20px}.canvas{overflow:auto}svg{width:100%;min-width:300px}.branch{fill:none;stroke:#506880;stroke-width:2}.node{fill:#0b7185;cursor:pointer}.node:focus{outline:3px solid #edac31}.selected{fill:#c54b26}.leaf{font-size:13px;fill:#172b43}.support{font-size:13px;fill:#075f71}.help{color:#52657a;font-size:14px}.facts{margin:0 0 20px}.note{min-height:150px;padding:12px;background:#eff6f8;border-radius:6px}aside{margin-top:18px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid #d4dce7}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:1000px){.panels{grid-template-columns:1fr}main{padding:18px}}
+</style>
+</head>
+<body><main>
+<header><h1>PhyloExplain</h1><p>Explore tree groupings and their bootstrap support.</p></header>
+<div class="controls"><label>Alignment<br><select id="dataset"></select></label><label>Tree method<br><select id="method"><option value="nj">Neighbor joining</option><option value="upgma">UPGMA</option></select></label><label>Display<br><select id="display"><option value="all">Compare all views</option><option value="plain">Plain tree</option><option value="numbers">Numerical support</option><option value="explain">Support and explanation</option><option value="topologies">Compare method topologies</option></select></label></div>
+<p class="facts" id="facts"></p>
+<div class="panels" id="panels"></div>
+<aside id="alternatives"><h2>Alternative groupings</h2><p class="help">Observed in bootstrap trees but absent from this method’s original tree. Groups may overlap and need not form one tree.</p><div id="alternative-table"></div></aside>
+<aside><h2>How to read this display</h2><p id="method-note"></p><p>Tree spacing shows branching order. Horizontal distances are not a branch-length scale. Exact computed lengths remain in the Newick exports.</p><p>Support is the frequency of a grouping across resampled alignments. It is not the probability that the grouping is true or false.</p><p class="help">These views support interface development. Participant evaluation has not yet been conducted.</p></aside>
+</main>
+<script>
+const report = __RESULTS__;
+const datasetSelect = document.getElementById('dataset');
+const methodSelect = document.getElementById('method');
+const displaySelect = document.getElementById('display');
+for (const dataset of report.datasets) {
+  const option = document.createElement('option');
+  option.textContent = dataset.name;
+  datasetSelect.append(option);
+}
+function element(tag, attributes = {}, text = '') {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  node.textContent = text;
+  return node;
+}
+function render() {
+  const dataset = report.datasets[datasetSelect.selectedIndex];
+  const method = methodSelect.value;
+  const result = dataset.methods[method];
+  const panels = document.getElementById('panels');
+  panels.replaceChildren();
+  document.getElementById('facts').textContent = `${dataset.sequences} sequences · ${dataset.columns} columns · ${report.replicates} bootstrap replicates · seed ${report.seed} · unrooted UPGMA/NJ RF distance ${dataset.rf}`;
+  document.getElementById('method-note').textContent = method === 'nj'
+    ? 'NJ is unrooted and is drawn with an arbitrary root. Support belongs to a split between two sets of sequences. Complementary sides describe the same split.'
+    : 'UPGMA is rooted. Support belongs to a rooted group of descendants. This method assumes a constant evolutionary rate.';
+  const titles = {plain:'Plain tree',numbers:'Numerical support',explain:'Support and explanation'};
+  const compareMethods = displaySelect.value === 'topologies';
+  methodSelect.disabled = compareMethods;
+  if(compareMethods) document.getElementById('method-note').textContent = 'UPGMA is rooted and reports clade support. NJ is unrooted, uses an arbitrary display root, and reports split support. Their support values refer to different grouping definitions.';
+  const views = compareMethods ? ['upgma','nj'] : displaySelect.value === 'all' ? Object.keys(titles) : [displaySelect.value];
+  panels.style.gridTemplateColumns = views.length === 1 ? '1fr' : '';
+  for (const item of views) {
+    const view = compareMethods ? 'numbers' : item;
+    const panelMethod = compareMethods ? item : method;
+    const result = dataset.methods[panelMethod];
+    const panel = document.createElement('section'); panel.className = 'panel';
+    const heading = document.createElement('h2'); heading.textContent = compareMethods ? `${panelMethod.toUpperCase()} topology` : titles[view]; panel.append(heading);
+    const canvas = document.createElement('div'); canvas.className = 'canvas'; panel.append(canvas);
+    const root = structuredClone(result.tree);
+    let row = 0; let maxDepth = 0;
+    function position(node, depth) {
+      node.depth = depth; maxDepth = Math.max(maxDepth, depth);
+      if (!node.children.length) node.y = 28 + row++ * 32;
+      else { node.children.forEach(child => position(child, depth + 1)); node.y = node.children.reduce((sum, child) => sum + child.y, 0) / node.children.length; }
+    }
+    position(root, 0);
+    const svg = element('svg',{viewBox:`0 0 580 ${row * 32 + 28}`,role:'img','aria-label':titles[view]});
+    const note = document.createElement('p'); note.className = 'note';
+    if (view === 'explain') note.textContent = 'Select an internal branch to inspect its grouping and support. You can also use Tab and Enter.';
+    function draw(node) {
+      const x = 16 + node.depth * 280 / Math.max(1,maxDepth);
+      for (const child of node.children) {
+        const childX = 16 + child.depth * 280 / Math.max(1,maxDepth);
+        svg.append(element('path',{d:`M ${x} ${node.y} V ${child.y} H ${childX}`,class:'branch'}));
+        draw(child);
+      }
+      if (!node.children.length) {
+        const label = element('text',{x:x+8,y:node.y+5,class:'leaf'},node.name.length > 32 ? node.name.slice(0,29)+'…' : node.name);
+        label.append(element('title',{},node.name)); svg.append(label);
+      }
+      if (view !== 'plain' && node.support !== null) svg.append(element('text',{x:x+6,y:node.y-9,class:'support'},`${node.support.toFixed(0)}%`));
+      if (view === 'explain' && node.support !== null) {
+        const dot = element('circle',{cx:x,cy:node.y,r:6,class:'node',tabindex:0,role:'button','aria-label':`Explain grouping ${node.members.join(', ')}`});
+        function select() {
+          svg.querySelectorAll('.selected').forEach(item => item.classList.remove('selected')); dot.classList.add('selected');
+          const count = Math.round(node.support * report.replicates / 100);
+          const members = node.members.join(', ');
+          const others = dataset.methods[method].tree.members.filter(name => !node.members.includes(name)).join(', ');
+          const grouping = method === 'nj' ? `The split between [${members}] and [${others}]` : `The rooted grouping [${members}]`;
+          note.textContent = `${grouping} appeared in ${count} of ${report.replicates} bootstrap trees (${node.support.toFixed(1)}%). It was absent in ${report.replicates-count} resampled trees. This frequency describes stability under column resampling, not the probability of evolutionary truth.`;
+        }
+        dot.addEventListener('click',select);
+        dot.addEventListener('keydown',event => {if(event.key==='Enter'||event.key===' '){event.preventDefault();select();}});
+        svg.append(dot);
+      }
+    }
+    draw(root); canvas.append(svg);
+    if(view==='explain'){note.setAttribute('aria-live','polite');panel.append(note);}
+    panels.append(panel);
+  }
+  const tableArea = document.getElementById('alternative-table'); tableArea.replaceChildren();
+  document.getElementById('alternatives').hidden = displaySelect.value !== 'all';
+  if(!result.alternatives.length){tableArea.textContent='No alternative nontrivial grouping occurred.';return;}
+  const table=document.createElement('table');
+  const header=table.createTHead().insertRow();
+  for(const title of ['Grouping / split side','Replicates','Support']){const cell=document.createElement('th');cell.textContent=title;header.append(cell);}
+  const body=table.createTBody();
+  for(const item of result.alternatives){const row=body.insertRow();for(const value of [item.members.join(', '),item.count,`${item.support.toFixed(1)}%`]){row.insertCell().textContent=value;}}
+  tableArea.append(table);
+}
+datasetSelect.addEventListener('change',render);methodSelect.addEventListener('change',render);displaySelect.addEventListener('change',render);render();
+</script></body></html>

@@ -31,7 +31,43 @@ Input must be an aligned DNA FASTA file with at least three sequences, unique se
 
 ```powershell
 .\.venv\Scripts\python.exe verify.py
+.\.venv\Scripts\python.exe verify_bootstrap.py
 ```
+
+## Bootstrap analysis and viewer
+
+Five prepared TreeBASE DNA alignments are included in `data/biological`.
+
+```powershell
+.\.venv\Scripts\python.exe week3.py data/biological --replicates 100 --seed 42 --output outputs/week3
+Start-Process viewer.html
+```
+
+Select an alignment and method. Compare the plain, numerical-support, and
+explanation views. Select an internal node in the explanation view to inspect
+its support. Long sequence labels show their full names on hover.
+
+The viewer uses equal horizontal spacing to show topology. NJ is displayed with
+an arbitrary root and uses unrooted split support. UPGMA uses rooted clade support.
+Bootstrap percentages describe resampling frequency under the selected method.
+
+The Week 3 output folder contains the viewer, supported Newick trees,
+`results.json`, and `summary.csv`. The source records and preprocessing details
+are in `data/manifest.json`. Original source trees are supplied reconstructions.
+The prepared inputs reuse the benchmark's equal-length processed DNA sequences;
+no MAFFT realignment was performed. Original homology and alignment methods need
+further curation before biological conclusions.
+
+To reproduce data selection, download and process the recorded archive:
+
+```powershell
+.\.venv\Scripts\python.exe prepare_data.py
+```
+
+`questionnaire.md` contains pilot tasks and scoring instructions. Participant
+evaluation has not yet been conducted. `task_answer_key.csv` provides concrete
+support-frequency questions and answers for the generated trees; keep the answer
+column hidden from participants.
 
 ## Output
 
